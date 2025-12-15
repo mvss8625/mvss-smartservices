@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title> MVSS SMART SERVICES </title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#f5f7fa;color:#333}
+    header{background:#0f172a;color:#fff;padding:60px 20px;text-align:center}
+    header h1{font-size:2.5rem}
+    header p{margin-top:10px;font-size:1.1rem}
+    section{padding:60px 20px;max-width:1100px;margin:auto}
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+    .card{background:#fff;padding:25px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    .card h3{margin-bottom:10px}
+    .contact{background:#fff;border-radius:20px;padding:40px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+    form{display:grid;gap:15px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #ccc}
+    button{background:#0f172a;color:#fff;border:none;padding:14px;border-radius:12px;font-size:1rem;cursor:pointer}
+    button:hover{background:#1e293b}
+    footer{text-align:center;padding:20px;background:#0f172a;color:#fff;margin-top:60px}
+    .header {
+  background:#0f172a;
+  color:#fff;
+  padding:40px 20px;
+}
+
+.header-content {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+/* CSS logo del header */
+.logo {
+  width: 280px;
+  height:auto;
+}
+/* CSS de la img de fondo desvanecida */
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  background: url("img/MVSS-LOGO-FONDO-TRANSPARENTE.png") no-repeat center;
+  background-size: contain;
+  opacity: 0.09; /* controla qué tan visible es */
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+footer {
+  background:#0f172a;
+  color:#fff;
+  padding:30px 20px;
+}
+
+.footer-content {
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  text-align:center;
+}
+/* CSS del footer de informacion parte inferior info */
+.footer-info {
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  justify-content:center;
+  font-size:0.95rem;
+}
+
+.footer-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.footer-item a {
+  color:#25D366;
+  text-decoration:none;
+  font-weight:500;
+}
+
+.footer-item a:hover {
+  text-decoration:underline;
+}
+
+
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-content">
+    <img src="img/MVSS-LOGO-FONDO-TRANSPARENTE.png" alt="logo" class="logo">
+    <div>
+      <h1>MVSS SMART SERVICES</h1>
+      <p>Gestoria empresarial y Soluciones profesionales de Tecnologia</p>
+    </div>
+  </div>
+</header>
+
+
+<section>
+ <div class="services">
+  <div class="card" onclick="mostrarServicio('licencias')">
+    <h3>Tramite de Licencias Federal de Autotransporte</h3>
+    <p></p>
+  </div>
+
+  <div class="card" onclick="mostrarServicio('tecnologia')">
+    <h3>Servicios de Tecnologia y Sistemas de Software</h3>
+    <p></p>
+  </div>
+
+  <div class="card" onclick="mostrarServicio('cctv')">
+    <h3>Sistemas de Camaras de Seguridad</h3>
+    <p></p>
+  </div>
+</div>
+</section>
+
+<section id="detalle-servicio" style="display:none;">
+  <div class="card">
+    <h2 id="titulo-servicio"></h2>
+    <p id="descripcion-servicio"></p>
+
+    <div id="galeria" class="galeria"></div>
+
+    <br>
+    <button onclick="contactarWhatsApp()">Contactar por WhatsApp</button>
+  </div>
+</section>
+
+
+<section>
+  <h2>Contáctanos</h2>
+  <div class="contact">
+    <form onsubmit="enviarMensaje(event)">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="email" id="correo" placeholder="Correo electrónico" required>
+      <textarea id="mensaje" placeholder="Mensaje" rows="4" required></textarea>
+      <button type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>© 2025 MVSS | Todos los derechos reservados</p>
+
+    <div class="footer-info">
+      <div class="footer-item">
+        📍 <span>Villa Girasol #200, San Luis Potosí, México</span>
+      </div>
+
+      <div class="footer-item">
+        📞 <span>444 846 7583</span>
+      </div>
+
+      <div class="footer-item">
+        💬 <a href="https://wa.me/524448467583" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+function enviarMensaje(e){
+  e.preventDefault();
+  const nombre=document.getElementById('nombre').value;
+  const correo=document.getElementById('correo').value;
+  const mensaje=document.getElementById('mensaje').value;
+
+  const texto=`Hola, mi nombre es ${nombre}. Mi correo es ${correo}. Mensaje: ${mensaje}`;
+  const telefono='4448467583';
+  window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`,'_blank');
+}
+</script>
+
+
+<script>
+const telefono = '4448467583';
+
+const servicios = {
+  licencias: {
+    titulo: 'Trámite de Licencias Federal de Autotransporte',
+    descripcion: 'Gestión completa de licencias federales para operadores y empresas de autotransporte.',
+    imagenes: ['licencia1.jpg', 'licencia2.jpg','licencia1.jpg']
+  },
+  tecnologia: {
+    titulo: 'Servicios de Tecnología y Sistemas de Software',
+    descripcion: 'Desarrollo de sistemas a la medida, Soporte técnico y soluciones digitales.',
+    imagenes: ['tech1.jpg', 'tech2.jpg','tech3.jpg']
+  },
+  cctv: {
+    titulo: 'Sistemas de Camaras de Videovigilancia y Seguridad Electronica',
+    descripcion: 'Venta, Instalación y Mantenimiento de cámaras de seguridad para tu casa, negocio o empresa.',
+    imagenes: ['cctv1.jpg', 'cctv2.jpg','cctv2.jpg']
+  }
+};
+
+function mostrarServicio(servicio) {
+  document.getElementById('titulo-servicio').innerText = servicios[servicio].titulo;
+  document.getElementById('descripcion-servicio').innerText = servicios[servicio].descripcion;
+
+  const galeria = document.getElementById('galeria');
+  galeria.innerHTML = '';
+
+  servicios[servicio].imagenes.forEach(img => {
+    const imagen = document.createElement('img');
+    imagen.src = img;
+    galeria.appendChild(imagen);
+  });
+
+  document.getElementById('detalle-servicio').style.display = 'block';
+  document.getElementById('detalle-servicio').scrollIntoView({ behavior: 'smooth' });
+}
+
+function contactarWhatsApp() {
+  const texto = `Hola, me interesa el servicio de ${document.getElementById('titulo-servicio').innerText}`;
+  window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(texto)}`, '_blank');
+}
+</script>
+
+
+
+</body>
+</html>
